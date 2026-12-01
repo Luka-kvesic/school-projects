@@ -1,9 +1,41 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
     <body>
-        these are your results.......
-        <script src="resultifier.js" type="javascript"></script>
+        <a href="{{ url_for('homePage')}}">home page</a>
+        <a href="{{ url_for('surveyPage')}}">survey page</a>
+        <a href="{{ url_for('resultsPage')}}">results page</a> <br>
+        
+        <input type="button" onclick="callFlask()" value="click me NOW">
+        <div id="demo">
+            <canvas id="canvasGraphID"></canvas>
+        </div>
+        <script>
+            console.log("labels, chartData")
+            const labels = JSON.parse("{{ initialLabels | tojson | safe }}");
+            const chartData = JSON.parse("{{ data | tojson | safe }}");
+            console.log(labels, chartData)
+            const data = {
+                labels: labels,
+                datasets: [{
+                    label: "sales",
+                    backgroundColor: "rgb(255, 100, 0)",
+                    borderColor: "rgb(255, 100, 0)",
+                    data: ChartData
+                }]
+            };
+            const config = {
+                type: "line",
+                data: data,
+                options: { maintainAspectRatio: false}
+            };
+
+            const myChart = new Chart(
+                document.getElementById("canvasGraphID"),
+                config
+            );
+        </script>
     </body>
 </html>
